@@ -1,2 +1,5 @@
 config SHIELD_ERGOKB_LEFT
     def_bool $(shields_list_contains,ergokb_left)
+
+config SHIELD_ERGOKB_RIGHT
+    def_bool $(shields_list_contains,ergokb_right)
