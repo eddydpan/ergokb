@@ -1,0 +1,5 @@
+name: zmk-keyboard-ergokb
+build:
+  settings:
+    board_root:
+

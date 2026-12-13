@@ -1,0 +1,14 @@
+zephyr_udc0: &usbd {
+    status = "okay";
+};
+
+&uart0 {
+    status = "disabled";
+};
+
+/ {
+    leds {
+        status = "disabled";
+    };
+};
+

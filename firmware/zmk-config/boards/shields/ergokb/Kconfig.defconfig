@@ -1,0 +1,5 @@
+if SHIELD_ERGOKB_LEFT
+config ZMK_KEYBOARD_NAME
+    default "ergokb"
+
+endif
