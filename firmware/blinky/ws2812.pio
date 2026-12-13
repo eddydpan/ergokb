@@ -1,0 +1,37 @@
+; SK6812 / WS2812 bit driver, 800 kHz, 10 PIO cycles per bit.
+; Adapted from the Raspberry Pi pico-examples ws2812 program (BSD-3-Clause).
+;   "1": high 6 cycles (750 ns), low 4 (500 ns)    "0": high 3 cycles (375 ns), low 7 (875 ns)
+
+.program ws2812
+.side_set 1
+
+.define public T1 3
+.define public T2 3
+.define public T3 4
+
+.wrap_target
+bitloop:
+    out x, 1       side 0 [T3 - 1] ; low gap; side-set still happens while stalled on an empty FIFO
+    jmp !x do_zero side 1 [T1 - 1] ; rising edge, then branch on the bit
+do_one:
+    jmp  bitloop   side 1 [T2 - 1] ; stay high: long pulse
+do_zero:
+    nop            side 0 [T2 - 1] ; go low: short pulse
+.wrap
+
+% c-sdk {
+#include "hardware/clocks.h"
+
+static inline void ws2812_program_init(PIO pio, uint sm, uint offset, uint pin, float freq) {
+    pio_gpio_init(pio, pin);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin, 1, true);
+    pio_sm_config c = ws2812_program_get_default_config(offset);
+    sm_config_set_sideset_pins(&c, pin);
+    sm_config_set_out_shift(&c, false, true, 24);   // MSB first, autopull every 24 bits (GRB)
+    sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_TX);
+    float cycles_per_bit = ws2812_T1 + ws2812_T2 + ws2812_T3;
+    sm_config_set_clkdiv(&c, clock_get_hz(clk_sys) / (freq * cycles_per_bit));
+    pio_sm_init(pio, sm, offset, &c);
+    pio_sm_set_enabled(pio, sm, true);
+}
+%}
