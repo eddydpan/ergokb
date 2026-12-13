@@ -4682,6 +4682,46 @@
 		)
 		(uuid "fec61856-1efd-4e99-9aee-60c4bfd00cb9")
 	)
+	(label "LED9_TO_5"
+		(at 193.04 55.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5fe04af1-7db1-4387-b2e2-99833b278d4d")
+	)
+	(label "LED5_TO_6"
+		(at 208.28 55.88 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7ff5a484-3b0c-45d8-a467-a6881ef6d82b")
+	)
+	(label "LED5_TO_6"
+		(at 360.68 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cc414189-5678-4930-9b0c-10cf99f80306")
+	)
+	(label "LED9_TO_5"
+		(at 347.98 101.6 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e33f2c06-85d5-42d8-849f-4a464a729c5e")
+	)
 	(global_label "COL1"
 		(shape input)
 		(at 59.69 40.64 180)
@@ -4921,46 +4961,6 @@
 				(justify right)
 			)
 		)
-	)
-	(label "LED9_TO_5"
-		(at 193.04 55.88 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5fe04af1-7db1-4387-b2e2-99833b278d4d")
-	)
-	(label "LED5_TO_6"
-		(at 208.28 55.88 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7ff5a484-3b0c-45d8-a467-a6881ef6d82b")
-	)
-	(label "LED9_TO_5"
-		(at 347.98 101.6 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e33f2c06-85d5-42d8-849f-4a464a729c5e")
-	)
-	(label "LED5_TO_6"
-		(at 360.68 101.6 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cc414189-5678-4930-9b0c-10cf99f80306")
 	)
 	(global_label "LED_MCU"
 		(shape input)

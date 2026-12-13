@@ -43218,6 +43218,30 @@
 		(layer "Edge.Cuts")
 		(uuid "ef403ba0-7f01-424b-a7df-df88ee001e95")
 	)
+	(gr_text "R"
+		(at 107.675 100.6 0)
+		(layer "F.SilkS")
+		(uuid "354ec871-43d8-40cc-9aca-5957a49d00a1")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.2)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "L"
+		(at 109.425 100.6 0)
+		(layer "B.SilkS")
+		(uuid "e864146f-e82d-4f85-90ec-6f83d912e5c7")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.2)
+			)
+			(justify left bottom mirror)
+		)
+	)
 	(segment
 		(start 142.705 95.33)
 		(end 143.4 95.33)
