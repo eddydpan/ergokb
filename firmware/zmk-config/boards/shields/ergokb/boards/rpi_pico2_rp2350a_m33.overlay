@@ -1,3 +1,5 @@
+#include <arm/raspberrypi/rp2350-boot-mode-retention.dtsi>
+
 zephyr_udc0: &usbd {
     status = "okay";
 };
@@ -29,4 +31,10 @@ zephyr_udc0: &usbd {
     current-speed = <115200>;
     pinctrl-0 = <&uart1_link>;
     pinctrl-names = "default";
+};
+
+/ {
+    aliases {
+        /delete-property/ led0;
+    };
 };
